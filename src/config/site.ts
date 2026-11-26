@@ -18,7 +18,6 @@ export type Locale = keyof typeof locales;
 const githubUrl = "https://github.com/torchpycharm";
 const ecgRepoUrl = "https://github.com/torchpycharm/nrf5340_ecg";
 const quadcopterRepoUrl = "https://github.com/Crystal-PuNK/Quadcopter_Group3";
-const guideVehicleRepoUrl = "https://github.com/huaji1hao/Pi7_RemoteControl_DeepLearning_Vehicle";
 const resumePdf = "/resume/FangyuZhang-CV.pdf";
 
 const shared = {
@@ -179,9 +178,10 @@ const siteConfigs = {
 							profileLabel: "Profile",
 							profile: "NUS·计算机工程·硕士\nUESTC·软件工程·本科",
 							paragraphs: [
-								"我叫张方宇，本科就读于电子科技大学信息与软件工程学院软件工程专业（2022.09 – 2026.06），目前在新加坡国立大学攻读计算机工程硕士（Master of Science in Computer Engineering）。方向是嵌入式软件、端侧机器学习（TinyML / 边缘计算）、RTOS，以及机器人与电机控制。",
+								"我叫张方宇，本科就读于电子科技大学信息与软件工程学院软件工程专业（2022.09 – 2026.06），目前在新加坡国立大学电气与计算机工程系攻读计算机工程硕士（Master of Science in Computer Engineering）。方向是嵌入式软件、端侧机器学习（TinyML / 边缘计算）、RTOS，以及机器人与电机控制。",
+								"在 NUS，我加入了 Calibur Robotics 的 RoboMaster 电控组，做舵轮底盘的开发和优化：基于 STM32H723 + FreeRTOS 实现逆运动学解算、舵角优劣弧翻转和级联 PID，用运动过渡状态机和速度规划器解决高速侧滑。另外用 MuJoCo + Godot 4 搭了一个 RMUL 3V3 仿真平台，以 1 kHz 运行固件控制链和裁判规则，用来训练操作手和验证策略。",
 								"2025 年 1 月到 8 月，我在华西医院–商汤科技联合实验室做嵌入式软件开发，参与下肢柔性外骨骼机器人项目：实时步态分割、双环 PID 控制三相无刷电机、CAN 与 RabbitMQ 通信，以及用贝叶斯优化做个性化助力。",
-								"本科毕业设计是在 nRF5340 上做可穿戴 ECG 的端侧数据完整性检测：在板上提取特征、运行模型，只把有效数据通过 BLE 发出去。更早的项目还有基于 STM32 的四旋翼飞控（移植 μC/OS-II、手写底层驱动、姿态解算）和基于树莓派 + Arduino 的智能导盲小车。",
+								"本科毕业设计是在 nRF5340 上做可穿戴 ECG 的端侧数据完整性检测：在板上提取特征、运行模型，只把有效数据通过 BLE 发出去。更早的项目还有基于 STM32 的四旋翼飞控（五人小组项目：μC/OS-II 移植、底层驱动、姿态解算和串级 PID），以及 NUS 2024 暑期工作坊里用树莓派 + Arduino 做的智能导盲小车。",
 							],
 						},
 					},
@@ -236,14 +236,14 @@ const siteConfigs = {
 			},
 			projects: {
 				title: "项目",
-				description: "张方宇的项目：可穿戴 ECG 端侧数据完整性检测等嵌入式软件与端侧机器学习项目",
+				description: "张方宇的项目：可穿戴 ECG 端侧数据完整性检测、STM32 四旋翼飞控、树莓派 + Arduino 智能导盲小车等嵌入式项目",
 				modules: [
 					{
 						type: "projectGrid",
 						props: {
 							kicker: "Portfolio",
 							title: "项目 / 作品集",
-							description: "待填写中",
+							description: "做过的项目，每个都写了要解决的问题、结果和实现细节",
 							columns: 2,
 							largePadding: true,
 						},
@@ -288,7 +288,7 @@ const siteConfigs = {
 			},
 			resume: {
 				title: "简历",
-				description: "张方宇的简历：教育背景、实习经历、项目和技能",
+				description: "张方宇的简历：教育背景、项目经历和技能",
 				profileLabel: "Profile",
 				emailLabel: "Email",
 				linksLabel: "Links",
@@ -300,7 +300,7 @@ const siteConfigs = {
 						props: {
 							kicker: "Resume",
 							title: "简历",
-							description: "教育背景、实习经历、项目和技能",
+							description: "教育背景、项目经历和技能",
 						},
 					},
 				],
@@ -326,10 +326,11 @@ const siteConfigs = {
 		},
 		skills: skillsZh,
 		resume: {
-			summary: "方向是嵌入式软件与端侧机器学习。做过外骨骼机器人的步态识别与电机控制、nRF5340 上的端侧心电数据完整性检测，以及基于 STM32 的四旋翼飞控。",
+			summary: "方向是嵌入式软件与机器人控制。现在在 NUS Calibur Robotics 的 RoboMaster 电控组做舵轮底盘和 RMUL 仿真平台；之前做过外骨骼机器人的步态识别与电机控制、nRF5340 上的端侧心电数据完整性检测，以及基于 STM32 的四旋翼飞控。",
 			details: [
-				{ label: "硕士", value: "新加坡国立大学（NUS）· 计算机工程（Master of Science in Computer Engineering）· 2026 – 至今" },
+				{ label: "硕士", value: "新加坡国立大学（NUS）· 电气与计算机工程系 · 计算机工程（Master of Science in Computer Engineering）· 2026.08 – 至今" },
 				{ label: "本科", value: "电子科技大学（985 / 211 / 双一流，成都）· 信息与软件工程学院 · 软件工程 · 2022.09 – 2026.06 · GPA 3.80 / 4.00" },
+				{ label: "团队", value: "NUS Calibur Robotics · RoboMaster 电控组" },
 				{ label: "英语", value: "CET-6 · IELTS" },
 				{ label: "所在地", value: "新加坡" },
 				{ label: "方向", value: "嵌入式软件 / 端侧机器学习（TinyML / 边缘计算）/ RTOS / 机器人与电机控制" },
@@ -343,7 +344,7 @@ const siteConfigs = {
 				{ label: "下载简历 PDF", href: resumePdf },
 			],
 			highlights: [
-				"优秀奖学金（2022–2024）",
+				"校优秀奖学金（2022–2026）",
 				"优秀共青团员",
 				"校优秀社会实践个人",
 				"2025 网络技术挑战赛省级二等奖",
@@ -353,13 +354,41 @@ const siteConfigs = {
 			],
 			sections: [
 				{
-					title: "经历",
+					title: "项目经历",
 					items: [
 						{
+							period: "2026.08 – 至今",
+							title: "RoboMaster 高校联盟赛 · 电控组",
+							org: "NUS Calibur Robotics",
+							description: "",
+							bullets: [
+								"舵轮底盘的开发和优化：基于 STM32H723 + FreeRTOS，实现逆运动学解算、舵角优劣弧翻转优化与级联 PID 控制链；引入运动过渡状态机和速度规划器解决高速侧滑问题，配合等价正方向换面跟随，把底盘最大跟随角降低 75%，大幅节省底盘功率。",
+								"RMUL 3V3 仿真平台：用 MuJoCo + Godot 4 搭建，以 1 kHz 运行固件控制链和全套裁判规则，复现真实赛场的对抗画面，达到 1080p 60 fps、17 ms 延迟，用于操作手训练和策略验证。",
+							],
+							points: ["STM32H723", "FreeRTOS", "舵轮底盘", "级联 PID", "MuJoCo", "Godot 4"],
+							link: [],
+						},
+						{
+							period: "2025.10 – 2026.04",
+							title: "基于边缘计算的可穿戴 ECG 数据完整性检测系统",
+							org: "本科毕业设计 · nRF5340",
+							description: "基于 nRF5340 的嵌入式 ECG 数据完整性检测与低功耗传输系统：用端侧机器学习模型实时筛掉无效的心电数据，在保证检测准确率的同时降低传输功耗。",
+							bullets: [
+								"完整性检测算法：针对可穿戴心电监测中的信号失真，设计基于统计特征提取与机器学习分类的判别算法；对比实验选出 SVM，INT8 定点版本在 nRF5340 上实时推理，测试准确率 100%，单次推理仅 1 ms。",
+								"嵌入式边缘计算系统：在 nRF5340 上实现数据实时缓存、窗口分割、特征提取、模型推理和蓝牙传输；筛掉无效数据、只通过蓝牙传输完整数据后，整体功耗相对降低 13.7%。",
+								"测试与评估：搭建完整的软硬件验证平台，对比不同二分类模型在板上的准确率、推理时间和功耗，确定适合可穿戴设备长期运行的低功耗方案，并搭建可视化心电监测平台。",
+							],
+							points: ["nRF5340", "Zephyr", "TensorFlow Lite Micro", "BLE"],
+							link: [
+								{ name: "项目详情", href: "/projects/ecg-integrity" },
+								{ name: "代码仓库", href: ecgRepoUrl },
+							],
+						},
+						{
 							period: "2025.01 – 2025.08",
-							title: "嵌入式软件开发工程师",
-							org: "华西医院–商汤科技联合实验室",
-							description: "项目：弱能力老人运动机理驱动的下肢柔性外骨骼机器人。",
+							title: "弱能力老人运动机理驱动的下肢柔性外骨骼机器人",
+							org: "华西医院–商汤科技联合实验室 · 嵌入式软件开发工程师",
+							description: "",
 							bullets: [
 								"步态生成：通过特征提取和步态分割，把步态实时分成 6 个阶段，准确率 98%，并解算行走速度与轨迹。",
 								"电机控制：用双环 PID 控制三相无刷电机，以电流、速度、位移为参数产生拉力，在老人行走时提供助力。",
@@ -370,30 +399,8 @@ const siteConfigs = {
 							points: ["PID 控制", "三相无刷电机", "CAN", "RabbitMQ", "贝叶斯优化"],
 							link: [],
 						},
-					],
-				},
-				{
-					title: "项目",
-					items: [
 						{
-							period: "2025.10 – 2026.04",
-							title: "基于边缘计算的可穿戴 ECG 数据完整性检测系统",
-							org: "本科毕业设计 · nRF5340",
-							description: "在设备端先判断一段心电数据是否完整，只把有效数据通过 BLE 上传。",
-							bullets: [
-								"在 nRF5340 上跑通完整流程：提取 6 维特征、板上推理，只发送被判定为有效的窗口。",
-								"对比 13 种算法 × 浮点 / INT8 共 26 种模型配置，最终选定 SVM：测试准确率 100%，单次推理约 1 ms。",
-								"只传完整数据的 BLE 传输策略，使整体功耗降低 13.7%。",
-								"搭建完整的软硬件验证平台，对比各模型在板上的准确率、推理时间和功耗。",
-							],
-							points: ["nRF5340", "Zephyr", "TensorFlow Lite Micro", "BLE"],
-							link: [
-								{ name: "项目详情", href: "/projects/ecg-integrity" },
-								{ name: "代码仓库", href: ecgRepoUrl },
-							],
-						},
-						{
-							period: "2023.09 – 2024.06",
+							period: "2023.09 – 2025.01",
 							title: "基于 STM32 的四旋翼无人机",
 							org: "STM32F401RET6 · μC/OS-II",
 							description: "",
@@ -405,21 +412,8 @@ const siteConfigs = {
 							],
 							points: ["STM32", "μC/OS-II", "C/C++", "ARM 汇编"],
 							link: [
+								{ name: "项目详情", href: "/projects/stm32-quadcopter" },
 								{ name: "代码仓库", href: quadcopterRepoUrl },
-							],
-						},
-						{
-							period: "2024.06 – 2024.07",
-							title: "基于树莓派 + Arduino 的智能导盲小车",
-							org: "Raspberry Pi · Arduino",
-							description: "",
-							bullets: [
-								"用 HTTP + Flask 以视频流方式让大模型与网页实时通信，展示对各类猫的识别结果和识别率。",
-								"黑线循迹 + PID 控制保持车道，Dijkstra 路径规划，差速转向。",
-							],
-							points: ["Raspberry Pi", "Arduino", "Flask", "PID 控制", "Dijkstra"],
-							link: [
-								{ name: "代码仓库", href: guideVehicleRepoUrl },
 							],
 						},
 					],
@@ -460,9 +454,9 @@ const siteConfigs = {
 		},
 		status: {
 			title: "Status",
-			current: "Now: MSc in Computer Engineering at NUS",
-			next: "Next: project pages for the exoskeleton, quadcopter, and guide vehicle",
-			note: "Recently finished: on-device ECG data integrity detection",
+			current: "MSc in Computer Engineering at NUS",
+			next: "Building my personal blog",
+			note: "Learning the ropes on the NUS Calibur RoboMaster embedded team",
 			timeLabel: "My local time",
 			timeZone: "Asia/Singapore",
 			dateLocale: "en-US",
@@ -522,9 +516,10 @@ const siteConfigs = {
 							profileLabel: "Profile",
 							profile: "MSc student in Computer Engineering at the National University of Singapore; Bachelor's in Software Engineering from UESTC.",
 							paragraphs: [
-								"I'm Fangyu Zhang. I studied Software Engineering at the School of Information and Software Engineering, University of Electronic Science and Technology of China (UESTC), from September 2022 to June 2026, and I'm now pursuing a Master of Science in Computer Engineering at the National University of Singapore (NUS). My focus is embedded software, on-device machine learning (TinyML / edge computing), RTOS, and robotics and motor control.",
+								"I'm Fangyu Zhang. I studied Software Engineering at the School of Information and Software Engineering, University of Electronic Science and Technology of China (UESTC), from September 2022 to June 2026, and I'm now pursuing a Master of Science in Computer Engineering in the Department of Electrical and Computer Engineering at the National University of Singapore (NUS). My focus is embedded software, on-device machine learning (TinyML / edge computing), RTOS, and robotics and motor control.",
+								"At NUS I joined the RoboMaster embedded team of Calibur Robotics, where I develop and tune a swerve-drive chassis: inverse kinematics, shortest-arc steering with wheel-direction flipping, and cascaded PID on STM32H723 + FreeRTOS, with a motion-transition state machine and a velocity planner to stop sideslip at high speed. I also built an RMUL 3v3 simulator with MuJoCo and Godot 4 that runs the firmware control chain and the referee rules at 1 kHz, for operator training and strategy testing.",
 								"From January to August 2025 I worked as an embedded software engineer at the West China Hospital – SenseTime Joint Lab on a soft lower-limb exoskeleton robot: real-time gait segmentation, dual-loop PID control of three-phase brushless motors, CAN and RabbitMQ communication, and personalized assistance tuned with Bayesian optimization.",
-								"My final-year project was on-device data integrity detection for wearable ECG on the nRF5340: extracting features and running the model on the board, and sending only valid data over BLE. Earlier projects include an STM32 quadcopter flight controller (porting μC/OS-II, hand-written low-level drivers, attitude estimation) and a smart guide vehicle built on Raspberry Pi and Arduino.",
+								"My final-year project was on-device data integrity detection for wearable ECG on the nRF5340: extracting features and running the model on the board, and sending only valid data over BLE. Earlier projects include an STM32 quadcopter flight controller (a five-person group project: μC/OS-II port, low-level drivers, attitude estimation, and cascaded PID) and a smart guide vehicle built on Raspberry Pi and Arduino at NUS's 2024 summer workshop.",
 							],
 						},
 					},
@@ -578,7 +573,7 @@ const siteConfigs = {
 			},
 			projects: {
 				title: "Projects",
-				description: "Projects by Fangyu Zhang: on-device data integrity detection for wearable ECG and other embedded software and on-device machine learning work.",
+				description: "Projects by Fangyu Zhang: on-device data integrity detection for wearable ECG, an STM32 quadcopter flight controller, a Raspberry Pi + Arduino guide vehicle, and other embedded work.",
 				modules: [
 					{
 						type: "projectGrid",
@@ -668,10 +663,11 @@ const siteConfigs = {
 		},
 		skills: skillsEn,
 		resume: {
-			summary: "Focused on embedded software and on-device machine learning. I have worked on gait recognition and motor control for an exoskeleton robot, on-device ECG data integrity detection on the nRF5340, and an STM32 quadcopter flight controller.",
+			summary: "Focused on embedded software and robot control. I'm on the RoboMaster embedded team at NUS Calibur Robotics, working on a swerve-drive chassis and an RMUL simulator; before that I worked on gait recognition and motor control for an exoskeleton robot, on-device ECG data integrity detection on the nRF5340, and an STM32 quadcopter flight controller.",
 			details: [
-				{ label: "Master's", value: "National University of Singapore (NUS) · MSc in Computer Engineering · 2026 – Present" },
+				{ label: "Master's", value: "National University of Singapore (NUS) · Department of Electrical and Computer Engineering · MSc in Computer Engineering · 2026.08 – Present" },
 				{ label: "Bachelor's", value: "University of Electronic Science and Technology of China (UESTC; Project 985 / Project 211 / Double First-Class), Chengdu · School of Information and Software Engineering · Software Engineering · 2022.09 – 2026.06 · GPA 3.80 / 4.00" },
+				{ label: "Team", value: "NUS Calibur Robotics · RoboMaster embedded (electrical control) team" },
 				{ label: "English", value: "CET-6 · IELTS" },
 				{ label: "Location", value: "Singapore" },
 				{ label: "Focus", value: "Embedded software / On-device ML (TinyML / edge computing) / RTOS / Robotics & motor control" },
@@ -685,7 +681,7 @@ const siteConfigs = {
 				{ label: "Download résumé (PDF)", href: resumePdf },
 			],
 			highlights: [
-				"Outstanding Student Scholarship (2022–2024)",
+				"University Outstanding Student Scholarship (2022–2026)",
 				"Outstanding Communist Youth League Member",
 				"University-level Outstanding Individual in Social Practice",
 				"Provincial Second Prize, 2025 Network Technology Challenge",
@@ -695,13 +691,41 @@ const siteConfigs = {
 			],
 			sections: [
 				{
-					title: "Experience",
+					title: "Projects & Experience",
 					items: [
 						{
+							period: "2026.08 – Present",
+							title: "RoboMaster University League · Embedded Team",
+							org: "NUS Calibur Robotics",
+							description: "",
+							bullets: [
+								"Swerve-drive chassis: built on STM32H723 + FreeRTOS, with inverse kinematics, shortest-arc steering with wheel-direction flipping, and a cascaded PID control chain. A motion-transition state machine and a velocity planner fix sideslip at high speed, and following the gimbal with the nearest of the chassis's equivalent front faces cut the maximum follow angle by 75%, saving a large share of chassis power.",
+								"RMUL 3v3 simulator: built with MuJoCo and Godot 4, it runs the firmware control chain and the full set of referee rules at 1 kHz and renders match footage like a real arena at 1080p 60 fps with 17 ms latency, for operator training and strategy testing.",
+							],
+							points: ["STM32H723", "FreeRTOS", "Swerve drive", "Cascaded PID", "MuJoCo", "Godot 4"],
+							link: [],
+						},
+						{
+							period: "2025.10 – 2026.04",
+							title: "On-Device Data Integrity Detection for Wearable ECG (nRF5340)",
+							org: "Final Year Project · nRF5340",
+							description: "An embedded ECG data integrity detection and low-power transmission system on the nRF5340: an on-device machine learning model filters out invalid ECG data in real time, cutting transmission power while keeping detection accurate.",
+							bullets: [
+								"Integrity detection: to deal with signal distortion in wearable ECG monitoring, designed a classifier built on statistical feature extraction and machine learning; comparison experiments picked an SVM, whose INT8 fixed-point version runs in real time on the nRF5340 with 100% test accuracy and 1 ms per inference.",
+								"Embedded edge computing: real-time buffering, windowing, feature extraction, model inference, and Bluetooth transmission on the nRF5340; filtering out invalid data and sending only intact data over Bluetooth lowered overall power consumption by 13.7%.",
+								"Testing and evaluation: built a complete hardware and software test platform to compare binary classifiers on the board by accuracy, inference time, and power, chose a low-power scheme suited to long-term wearable use, and built a live ECG monitoring page.",
+							],
+							points: ["nRF5340", "Zephyr", "TensorFlow Lite Micro", "BLE"],
+							link: [
+								{ name: "Project page", href: "/projects/ecg-integrity" },
+								{ name: "Repository", href: ecgRepoUrl },
+							],
+						},
+						{
 							period: "2025.01 – 2025.08",
-							title: "Embedded Software Engineer",
-							org: "West China Hospital – SenseTime Joint Lab",
-							description: "Project: a soft lower-limb exoskeleton robot driven by the movement mechanisms of elderly people with reduced mobility.",
+							title: "Soft Lower-Limb Exoskeleton Robot for Elderly People with Reduced Mobility",
+							org: "West China Hospital – SenseTime Joint Lab · Embedded Software Engineer",
+							description: "A soft lower-limb exoskeleton robot driven by the movement mechanisms of elderly people with reduced mobility.",
 							bullets: [
 								"Gait generation: feature extraction and gait segmentation split the gait into 6 phases in real time with 98% accuracy, and solve for walking speed and trajectory.",
 								"Motor control: dual-loop PID control of a three-phase brushless motor, using current, speed, and displacement as parameters to generate a pulling force that assists the wearer while walking.",
@@ -712,30 +736,8 @@ const siteConfigs = {
 							points: ["PID control", "BLDC motor", "CAN", "RabbitMQ", "Bayesian optimization"],
 							link: [],
 						},
-					],
-				},
-				{
-					title: "Projects",
-					items: [
 						{
-							period: "2025.10 – 2026.04",
-							title: "On-Device Data Integrity Detection for Wearable ECG (nRF5340)",
-							org: "Final Year Project · nRF5340",
-							description: "Decide on the device whether a segment of ECG data is intact, and upload only valid data over BLE.",
-							bullets: [
-								"Full pipeline running on the nRF5340: 6-dimensional feature extraction, on-board inference, and transmission of only the windows judged valid.",
-								"Compared 26 model configurations (13 algorithms × float / INT8) and selected an SVM: 100% test accuracy, about 1 ms per inference.",
-								"Sending only intact data over BLE reduced overall power consumption by 13.7%.",
-								"Built a complete hardware and software test platform to compare each model's on-board accuracy, inference time, and power consumption.",
-							],
-							points: ["nRF5340", "Zephyr", "TensorFlow Lite Micro", "BLE"],
-							link: [
-								{ name: "Project page", href: "/projects/ecg-integrity" },
-								{ name: "Repository", href: ecgRepoUrl },
-							],
-						},
-						{
-							period: "2023.09 – 2024.06",
+							period: "2023.09 – 2025.01",
 							title: "STM32-Based Quadcopter",
 							org: "STM32F401RET6 · μC/OS-II",
 							description: "",
@@ -747,21 +749,8 @@ const siteConfigs = {
 							],
 							points: ["STM32", "μC/OS-II", "C/C++", "ARM assembly"],
 							link: [
+								{ name: "Project page", href: "/projects/stm32-quadcopter" },
 								{ name: "Repository", href: quadcopterRepoUrl },
-							],
-						},
-						{
-							period: "2024.06 – 2024.07",
-							title: "Smart Guide Vehicle Based on Raspberry Pi + Arduino",
-							org: "Raspberry Pi · Arduino",
-							description: "",
-							bullets: [
-								"Used HTTP and Flask to stream video so that a large model and a web page communicate in real time, showing recognition results and recognition rates for different kinds of cats.",
-								"Black-line following with PID control to stay in lane, Dijkstra path planning, and differential steering.",
-							],
-							points: ["Raspberry Pi", "Arduino", "Flask", "PID control", "Dijkstra"],
-							link: [
-								{ name: "Repository", href: guideVehicleRepoUrl },
 							],
 						},
 					],
