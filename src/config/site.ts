@@ -180,7 +180,7 @@ const siteConfigs = {
 							paragraphs: [
 								"我叫张方宇，本科就读于电子科技大学信息与软件工程学院软件工程专业（2022.09 – 2026.06），目前在新加坡国立大学电气与计算机工程系攻读计算机工程硕士（Master of Science in Computer Engineering）。方向是嵌入式软件、端侧机器学习（TinyML / 边缘计算）、RTOS，以及机器人与电机控制。",
 								"在 NUS，我加入了 Calibur Robotics 的 RoboMaster 电控组，做舵轮底盘的开发和优化：基于 STM32H723 + FreeRTOS 实现逆运动学解算、舵角优劣弧翻转和级联 PID，用运动过渡状态机和速度规划器解决高速侧滑。另外用 MuJoCo + Godot 4 搭了一个 RMUL 3V3 仿真平台，以 1 kHz 运行固件控制链和裁判规则，用来训练操作手和验证策略。",
-								"2025 年 1 月到 8 月，我在华西医院–商汤科技联合实验室做嵌入式软件开发，参与下肢柔性外骨骼机器人项目：实时步态分割、双环 PID 控制三相无刷电机、CAN 与 RabbitMQ 通信，以及用贝叶斯优化做个性化助力。",
+								"2025 年 1 月到 8 月，我在华西医院–商汤科技联合实验室实习，做嵌入式软件开发，参与下肢柔性外骨骼机器人项目：实时步态分割、双环 PID 控制三相无刷电机、CAN 与 RabbitMQ 通信，以及用贝叶斯优化做个性化助力。",
 								"本科毕业设计是在 nRF5340 上做可穿戴 ECG 的端侧数据完整性检测：在板上提取特征、运行模型，只把有效数据通过 BLE 发出去。更早的项目还有基于 STM32 的四旋翼飞控（五人小组项目：μC/OS-II 移植、底层驱动、姿态解算和串级 PID），以及 NUS 2024 暑期工作坊里用树莓派 + Arduino 做的智能导盲小车。",
 							],
 						},
@@ -288,7 +288,7 @@ const siteConfigs = {
 			},
 			resume: {
 				title: "简历",
-				description: "张方宇的简历：教育背景、项目经历和技能",
+				description: "张方宇的简历：教育背景、实习经历、项目经历和技能",
 				profileLabel: "Profile",
 				emailLabel: "Email",
 				linksLabel: "Links",
@@ -300,7 +300,7 @@ const siteConfigs = {
 						props: {
 							kicker: "Resume",
 							title: "简历",
-							description: "教育背景、项目经历和技能",
+							description: "教育背景、实习经历、项目经历和技能",
 						},
 					},
 				],
@@ -354,6 +354,26 @@ const siteConfigs = {
 			],
 			sections: [
 				{
+					title: "实习经历",
+					items: [
+						{
+							period: "2025.01 – 2025.08",
+							title: "嵌入式软件开发工程师",
+							org: "华西医院–商汤科技联合实验室",
+							description: "项目：弱能力老人运动机理驱动的下肢柔性外骨骼机器人。",
+							bullets: [
+								"步态生成：通过特征提取和步态分割，把步态实时分成 6 个阶段，准确率 98%，并解算行走速度与轨迹。",
+								"电机控制：用双环 PID 控制三相无刷电机，以电流、速度、位移为参数产生拉力，在老人行走时提供助力。",
+								"通信：开发板与上位机之间走 CAN，上位机与 PC 之间用 RabbitMQ，交互频率 250 Hz。",
+								"个性化助力：用贝叶斯优化在预训练的 PSS 参数空间中搜索最佳助力时机和大小，23 分钟完成；胫骨前肌（TA）激活度降低 54.2%；对接华西医院，适配偏瘫、中风等多种足下垂患者。",
+								"上位机：建立病人档案数据库，供康复医师按病情设计训练方案，训练数据可视化并保存分析。",
+							],
+							points: ["PID 控制", "三相无刷电机", "CAN", "RabbitMQ", "贝叶斯优化"],
+							link: [],
+						},
+					],
+				},
+				{
 					title: "项目经历",
 					items: [
 						{
@@ -383,21 +403,6 @@ const siteConfigs = {
 								{ name: "项目详情", href: "/projects/ecg-integrity" },
 								{ name: "代码仓库", href: ecgRepoUrl },
 							],
-						},
-						{
-							period: "2025.01 – 2025.08",
-							title: "弱能力老人运动机理驱动的下肢柔性外骨骼机器人",
-							org: "华西医院–商汤科技联合实验室 · 嵌入式软件开发工程师",
-							description: "",
-							bullets: [
-								"步态生成：通过特征提取和步态分割，把步态实时分成 6 个阶段，准确率 98%，并解算行走速度与轨迹。",
-								"电机控制：用双环 PID 控制三相无刷电机，以电流、速度、位移为参数产生拉力，在老人行走时提供助力。",
-								"通信：开发板与上位机之间走 CAN，上位机与 PC 之间用 RabbitMQ，交互频率 250 Hz。",
-								"个性化助力：用贝叶斯优化在预训练的 PSS 参数空间中搜索最佳助力时机和大小，23 分钟完成；胫骨前肌（TA）激活度降低 54.2%；对接华西医院，适配偏瘫、中风等多种足下垂患者。",
-								"上位机：建立病人档案数据库，供康复医师按病情设计训练方案，训练数据可视化并保存分析。",
-							],
-							points: ["PID 控制", "三相无刷电机", "CAN", "RabbitMQ", "贝叶斯优化"],
-							link: [],
 						},
 						{
 							period: "2023.09 – 2025.01",
@@ -518,7 +523,7 @@ const siteConfigs = {
 							paragraphs: [
 								"I'm Fangyu Zhang. I studied Software Engineering at the School of Information and Software Engineering, University of Electronic Science and Technology of China (UESTC), from September 2022 to June 2026, and I'm now pursuing a Master of Science in Computer Engineering in the Department of Electrical and Computer Engineering at the National University of Singapore (NUS). My focus is embedded software, on-device machine learning (TinyML / edge computing), RTOS, and robotics and motor control.",
 								"At NUS I joined the RoboMaster embedded team of Calibur Robotics, where I develop and tune a swerve-drive chassis: inverse kinematics, shortest-arc steering with wheel-direction flipping, and cascaded PID on STM32H723 + FreeRTOS, with a motion-transition state machine and a velocity planner to stop sideslip at high speed. I also built an RMUL 3v3 simulator with MuJoCo and Godot 4 that runs the firmware control chain and the referee rules at 1 kHz, for operator training and strategy testing.",
-								"From January to August 2025 I worked as an embedded software engineer at the West China Hospital – SenseTime Joint Lab on a soft lower-limb exoskeleton robot: real-time gait segmentation, dual-loop PID control of three-phase brushless motors, CAN and RabbitMQ communication, and personalized assistance tuned with Bayesian optimization.",
+								"From January to August 2025 I interned as an embedded software engineer at the West China Hospital – SenseTime Joint Lab on a soft lower-limb exoskeleton robot: real-time gait segmentation, dual-loop PID control of three-phase brushless motors, CAN and RabbitMQ communication, and personalized assistance tuned with Bayesian optimization.",
 								"My final-year project was on-device data integrity detection for wearable ECG on the nRF5340: extracting features and running the model on the board, and sending only valid data over BLE. Earlier projects include an STM32 quadcopter flight controller (a five-person group project: μC/OS-II port, low-level drivers, attitude estimation, and cascaded PID) and a smart guide vehicle built on Raspberry Pi and Arduino at NUS's 2024 summer workshop.",
 							],
 						},
@@ -691,7 +696,27 @@ const siteConfigs = {
 			],
 			sections: [
 				{
-					title: "Projects & Experience",
+					title: "Internship",
+					items: [
+						{
+							period: "2025.01 – 2025.08",
+							title: "Embedded Software Engineer",
+							org: "West China Hospital – SenseTime Joint Lab",
+							description: "Project: a soft lower-limb exoskeleton robot driven by the movement mechanisms of elderly people with reduced mobility.",
+							bullets: [
+								"Gait generation: feature extraction and gait segmentation split the gait into 6 phases in real time with 98% accuracy, and solve for walking speed and trajectory.",
+								"Motor control: dual-loop PID control of a three-phase brushless motor, using current, speed, and displacement as parameters to generate a pulling force that assists the wearer while walking.",
+								"Communication: CAN between the development board and the host computer, RabbitMQ between the host computer and the PC, exchanging data at 250 Hz.",
+								"Personalized assistance: Bayesian optimization searches a pre-trained PSS parameter space for the best assistance timing and magnitude, finishing in 23 minutes; tibialis anterior (TA) activation dropped by 54.2%. Worked with West China Hospital to adapt the system to patients with foot drop from hemiplegia, stroke, and other conditions.",
+								"Host software: a patient record database that lets rehabilitation physicians design training plans by condition, with training data visualized and saved for analysis.",
+							],
+							points: ["PID control", "BLDC motor", "CAN", "RabbitMQ", "Bayesian optimization"],
+							link: [],
+						},
+					],
+				},
+				{
+					title: "Projects",
 					items: [
 						{
 							period: "2026.08 – Present",
@@ -720,21 +745,6 @@ const siteConfigs = {
 								{ name: "Project page", href: "/projects/ecg-integrity" },
 								{ name: "Repository", href: ecgRepoUrl },
 							],
-						},
-						{
-							period: "2025.01 – 2025.08",
-							title: "Soft Lower-Limb Exoskeleton Robot for Elderly People with Reduced Mobility",
-							org: "West China Hospital – SenseTime Joint Lab · Embedded Software Engineer",
-							description: "A soft lower-limb exoskeleton robot driven by the movement mechanisms of elderly people with reduced mobility.",
-							bullets: [
-								"Gait generation: feature extraction and gait segmentation split the gait into 6 phases in real time with 98% accuracy, and solve for walking speed and trajectory.",
-								"Motor control: dual-loop PID control of a three-phase brushless motor, using current, speed, and displacement as parameters to generate a pulling force that assists the wearer while walking.",
-								"Communication: CAN between the development board and the host computer, RabbitMQ between the host computer and the PC, exchanging data at 250 Hz.",
-								"Personalized assistance: Bayesian optimization searches a pre-trained PSS parameter space for the best assistance timing and magnitude, finishing in 23 minutes; tibialis anterior (TA) activation dropped by 54.2%. Worked with West China Hospital to adapt the system to patients with foot drop from hemiplegia, stroke, and other conditions.",
-								"Host software: a patient record database that lets rehabilitation physicians design training plans by condition, with training data visualized and saved for analysis.",
-							],
-							points: ["PID control", "BLDC motor", "CAN", "RabbitMQ", "Bayesian optimization"],
-							link: [],
 						},
 						{
 							period: "2023.09 – 2025.01",
