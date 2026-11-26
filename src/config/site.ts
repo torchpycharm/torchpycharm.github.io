@@ -369,7 +369,10 @@ const siteConfigs = {
 								"上位机：建立病人档案数据库，供康复医师按病情设计训练方案，训练数据可视化并保存分析。",
 							],
 							points: ["PID 控制", "三相无刷电机", "CAN", "RabbitMQ", "贝叶斯优化"],
-							link: [],
+							link: [
+								{ name: "踝关节外骨骼", href: "/projects/ankle-exosuit" },
+								{ name: "膝关节训练系统", href: "/projects/knee-isokinetic-trainer" },
+							],
 						},
 					],
 				},
@@ -711,7 +714,10 @@ const siteConfigs = {
 								"Host software: a patient record database that lets rehabilitation physicians design training plans by condition, with training data visualized and saved for analysis.",
 							],
 							points: ["PID control", "BLDC motor", "CAN", "RabbitMQ", "Bayesian optimization"],
-							link: [],
+							link: [
+								{ name: "Ankle exosuit", href: "/projects/ankle-exosuit" },
+								{ name: "Knee training system", href: "/projects/knee-isokinetic-trainer" },
+							],
 						},
 					],
 				},
