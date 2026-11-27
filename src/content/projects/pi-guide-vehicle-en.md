@@ -17,6 +17,7 @@ metrics:
   - { label: "Cat photos found", value: "6 / 8" }
   - { label: "Cat breeds recognized", value: "5" }
 repo: "https://github.com/huaji1hao/Pi7_RemoteControl_DeepLearning_Vehicle"
+cover: "/projects/pi-guide-vehicle/cover.jpg"
 featured: false
 videos: []
 ---

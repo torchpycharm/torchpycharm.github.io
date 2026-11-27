@@ -17,6 +17,7 @@ metrics:
   - { label: "找到的猫图", value: "6 / 8" }
   - { label: "可识别的猫品种", value: "5 种" }
 repo: "https://github.com/huaji1hao/Pi7_RemoteControl_DeepLearning_Vehicle"
+cover: "/projects/pi-guide-vehicle/cover.jpg"
 featured: false
 videos: []
 ---
