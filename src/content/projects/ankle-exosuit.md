@@ -18,7 +18,7 @@ metrics:
   - { label: "正常步态识别准确率", value: "98%" }
   - { label: "板间通信频率", value: "250 Hz" }
   - { label: "拉力采样周期", value: "2 ms" }
-cover: "/projects/ankle-exosuit/cover.jpg"
+cover: "/projects/ankle-exosuit/wearing-test.jpg"
 featured: true
 videos: []
 ---
@@ -42,6 +42,8 @@ videos: []
 - **下位机：** RoboMaster C 板（STM32F407，168 MHz，FreeRTOS），负责传感器采集、步态相位识别、执行助力曲线和电机控制。
 - **上位机：** 地平线旭日 X3（RDK X3），通过 CAN 和下位机通信，通过 RabbitMQ 和 PC 通信。
 - **PC：** 采集 Noraxon 表面肌电（sEMG），运行步态生成和贝叶斯优化。
+
+![穿戴示意：背包里的驱动箱通过鲍登线拉动脚背](/projects/ankle-exosuit/wearing.png)
 
 ![感知—决策—执行三层系统架构](/projects/ankle-exosuit/architecture-zh.png)
 
@@ -86,12 +88,13 @@ videos: []
 
 - **思路：** 先让受试者在零助力下走两分钟，用足尖 IMU 的俯仰角、角速度和角加速度，经 PCA 加带注意力的 LSTM（PCA-ATLSTM）预测这个人适合的峰值力范围，也就是个性化策略空间（PSS）；再在这个小范围里做贝叶斯优化，而不是在整个参数空间里盲目搜索。
 - **贝叶斯优化：** 高斯过程（Matérn 核）加 EI 采集函数，优化峰值力和峰值时间两个参数，目标是胫骨前肌（TA）表面肌电的归一化 RMS；连续 3 次迭代代价变化小于 3%、参数变化小于 5% 即视为收敛。
-- **结果（5 名健康受试者，跑步机 1.25 m/s）：** 平均 11.5 次迭代、约 23 分钟收敛；TA 激活比零助力时平均降低 54.2% ± 20.0%，最多降低 87.3%。论文还没有在足下垂病人身上测试。
+- **结果（5 名健康受试者，跑步机 1.25 m/s）：** 平均 11.5 次迭代、约 23 分钟收敛；TA 激活比零助力时平均降低 54.2% ± 20.0%，最多降低 87.3%。
 
 ![基于个性化策略空间的贝叶斯优化流程](/projects/ankle-exosuit/pss-bo.png)
 
 ## 说明
 
 - **代码来源：** 下位机固件基于实验室已有工程，PID 和卡尔曼滤波来自 RoboMaster 社区的开源代码；步态分割移植自开源项目 Gait-Cycle-Classifier；惯性里程计改写自 x-io Technologies 的 Gait-Tracking。
-- **图片：** 来自实习答辩 PPT、团队的项目策划书和论文。
-- 代码仓库未公开。
+- **病人试用：** 外骨骼对接了华西医院，适配偏瘫、中风等多种足下垂病人；相关照片和数据涉及病人隐私和实习单位的数据，这里不展示。
+- **图片：** 来自实习答辩 PPT、团队的项目策划书、论文和实验照片。
+- 代码属于实习单位，不公开。

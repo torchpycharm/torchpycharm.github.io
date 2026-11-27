@@ -49,7 +49,7 @@ This project moves the decision onto the device: the board first checks whether 
 - **Datasets:** 512 training samples (268 valid, 244 invalid) and 55 test samples (27 valid, 28 invalid); each sample is the 6-dimensional feature vector of one window.
 - **Labels:** valid samples come from the dataset's Normal class and invalid ones from its Noisy class; AF and Other describe heart rhythm rather than data integrity, so they were not used.
 
-![Test bench: nRF5340 DK and Raspberry Pi 4B. Left, SPI wiring; right, UART through a USB-to-TTL adapter, with a Power Profiler Kit II attached](/projects/ecg-integrity/test-bench.jpg)
+![Test bench: a Raspberry Pi 4B (left) sends ECG data over UART through a USB-to-TTL adapter to the nRF5340 DK (center); a Power Profiler Kit II (right) is wired to the board to measure its current](/projects/ecg-integrity/test-bench.jpg)
 
 ## System pipeline
 

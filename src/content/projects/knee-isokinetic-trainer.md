@@ -19,6 +19,7 @@ metrics:
   - { label: "上位机掉线判定", value: "1 s" }
   - { label: "电机 CAN 总线", value: "1 Mbps" }
   - { label: "上位机代码", value: "约 2000 行" }
+cover: "/projects/knee-isokinetic-trainer/cover.jpg"
 featured: false
 videos: []
 ---
@@ -73,5 +74,6 @@ PC 上位机 ⇄ 串口（115200 baud）⇄ C 板（STM32F407）⇄ CAN（1 Mbps
 ## 说明
 
 - **代码来源：** RobStride 驱动库来自厂商示例，PID 和卡尔曼滤波来自 RoboMaster 社区的开源代码。上位机由我编写（2025.07–08）。
-- **图片：** 来自实习答辩 PPT。
-- 代码仓库未公开。
+- **病人试用：** 相关照片和数据涉及病人隐私和实习单位的数据，这里不展示。
+- **图片：** 封面是训练设备样机的照片，其余来自实习答辩 PPT。
+- 代码属于实习单位，不公开。

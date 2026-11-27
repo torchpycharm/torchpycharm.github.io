@@ -18,7 +18,7 @@ metrics:
   - { label: "Gait recognition accuracy (healthy walking)", value: "98%" }
   - { label: "Board-to-host data rate", value: "250 Hz" }
   - { label: "Cable-tension sampling period", value: "2 ms" }
-cover: "/projects/ankle-exosuit/cover.jpg"
+cover: "/projects/ankle-exosuit/wearing-test.jpg"
 featured: true
 videos: []
 ---
@@ -43,7 +43,7 @@ What I did, following the timeline in my internship defense:
 - **High-level controller:** a Horizon Robotics RDK X3 talks to the C board over CAN and to the PC over RabbitMQ.
 - **PC:** records Noraxon surface EMG (sEMG) and runs gait generation and Bayesian optimization.
 
-![The exosuit as worn, with the backpack actuator](/projects/ankle-exosuit/worn.jpg)
+![How the exosuit is worn: the backpack actuator pulls on the top of the foot through a Bowden cable](/projects/ankle-exosuit/wearing.png)
 
 ## Firmware
 
@@ -78,12 +78,13 @@ I am the third author of the paper *Personalized Strategy Space Based Bayesian O
 
 - **Idea:** the subject first walks for two minutes with zero assistance. A PCA plus attention-LSTM model (PCA-ATLSTM) uses the toe IMU's pitch, angular velocity and angular acceleration to predict a suitable range of peak force for that person, the personalized strategy space (PSS). Bayesian optimization then searches inside this small range instead of the whole parameter space.
 - **Bayesian optimization:** a Gaussian process (Matérn kernel) with expected improvement optimizes peak force and peak timing, minimizing the normalized RMS of tibialis anterior (TA) surface EMG. It counts as converged when the cost changes by less than 3% and the parameters by less than 5% over 3 consecutive iterations.
-- **Results (5 healthy subjects, treadmill at 1.25 m/s):** convergence in 11.5 iterations, about 23 minutes, on average; TA activation fell by 54.2% ± 20.0% compared with zero assistance, and by up to 87.3%. The method has not yet been tested on foot-drop patients.
+- **Results (5 healthy subjects, treadmill at 1.25 m/s):** convergence in 11.5 iterations, about 23 minutes, on average; TA activation fell by 54.2% ± 20.0% compared with zero assistance, and by up to 87.3%.
 
 ![The PSS-based Bayesian optimization loop](/projects/ankle-exosuit/pss-bo.png)
 
 ## Notes
 
 - **Code origins:** the firmware builds on the lab's existing project, with PID and Kalman filter code from the RoboMaster community; the gait segmentation is ported from the open-source Gait-Cycle-Classifier; the inertial odometry is adapted from x-io Technologies' Gait-Tracking.
-- **Images:** from my internship defense slides, the team's project plan and the paper. The Chinese version of this page has the architecture and control diagrams.
-- The code repositories are private.
+- **Patient trials:** the exosuit was taken to West China Hospital and adapted for foot-drop patients with hemiplegia, stroke and other conditions. Those photos and data involve patient privacy and the employer's data, so they are not shown here.
+- **Images:** from my internship defense slides, the team's project plan, the paper and photos from our experiments. The Chinese version of this page has the architecture and control diagrams.
+- The code belongs to the internship employer and is not public.

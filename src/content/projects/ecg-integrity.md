@@ -49,7 +49,7 @@ videos: []
 - **标签：** 有效样本取自数据集里的 Normal 类，无效样本取自 Noisy 类；AF 和 Other 属于心律分类，和数据是否完整无关，没有使用。
 - **数据集：** 训练集 512 条（有效 268、无效 244），测试集 55 条（有效 27、无效 28），每条是一个窗口的 6 维特征。
 
-![实验平台：nRF5340 DK 和树莓派 4B。左为 SPI 接线；右为经 USB 转 TTL 的串口接线，并接上 PPK2 功耗分析仪](/projects/ecg-integrity/test-bench.jpg)
+![实验平台：树莓派 4B（左）经 USB 转 TTL 串口把心电数据发给 nRF5340 DK（中），PPK2 功耗分析仪（右）接在开发板上测电流](/projects/ecg-integrity/test-bench.jpg)
 
 ## 系统流水线
 

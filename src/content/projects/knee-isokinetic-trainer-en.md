@@ -19,6 +19,7 @@ metrics:
   - { label: "Host disconnect detection", value: "1 s" }
   - { label: "Motor CAN bus", value: "1 Mbps" }
   - { label: "Host app code", value: "~2,000 lines" }
+cover: "/projects/knee-isokinetic-trainer/cover.jpg"
 featured: false
 videos: []
 ---
@@ -69,5 +70,6 @@ For the mechanical team's spherical-joint (ABENICS) prototype I wrote a stepper 
 ## Notes
 
 - **Code origins:** the RobStride driver library comes from the vendor's samples, and the PID and Kalman filter code from the RoboMaster community. I wrote the host app (July–August 2025).
-- **Images:** from my internship defense slides; the Chinese version of this page also has the host-app flow and the C-board mode diagram.
-- The code repositories are private.
+- **Patient trials:** those photos and data involve patient privacy and the employer's data, so they are not shown here.
+- **Images:** the cover is a photo of the prototype; the rest come from my internship defense slides. The Chinese version of this page also has the host-app flow and the C-board mode diagram.
+- The code belongs to the internship employer and is not public.
