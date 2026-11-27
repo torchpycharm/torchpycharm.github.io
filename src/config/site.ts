@@ -21,7 +21,7 @@ const quadcopterRepoUrl = "https://github.com/Crystal-PuNK/Quadcopter_Group3";
 const resumePdf = "/resume/FangyuZhang-CV.pdf";
 
 const shared = {
-	email: "2902134839@qq.com",
+	email: "fangyuzhang@u.nus.edu",
 	emailIcon: "@",
 	avatar: "/avatar.png",
 	background: {
